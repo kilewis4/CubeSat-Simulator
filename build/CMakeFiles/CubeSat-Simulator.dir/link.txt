@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/CubeSat-Simulator.dir/link.d "CMakeFiles/CubeSat-Simulator.dir/src/main.cpp.o" -o CubeSat-Simulator

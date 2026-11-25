@@ -1,0 +1,3 @@
+/home/Terry/Projects/CubeSat-Simulator/build/CMakeFiles/CubeSat-Simulator.dir
+/home/Terry/Projects/CubeSat-Simulator/build/CMakeFiles/edit_cache.dir
+/home/Terry/Projects/CubeSat-Simulator/build/CMakeFiles/rebuild_cache.dir
