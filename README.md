@@ -1,3 +1,5 @@
+# CubeSat Simulator
+
 cubesat-simulator/
 │
 ├── CMakeLists.txt
