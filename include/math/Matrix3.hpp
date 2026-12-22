@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Vector3.hpp"
+#include <cstdlib>
+#include <stdexcept>
 
 class Matrix3
 {
@@ -8,8 +10,6 @@ class Matrix3
         Vector3 column1;
         Vector3 column2;
         Vector3 column3;
-
-
 
     public:
         Matrix3(double a = 0, double b = 0, double c = 0,
@@ -20,15 +20,35 @@ class Matrix3
               column3(c, f, i)
         {}
 
-        Matrix3(const Vector3 column1,
-                const Vector3 column2,
-                const Vector3 column3)
+        Matrix3(const Vector3& column1,
+                const Vector3& column2,
+                const Vector3& column3)
             : column1(column1),
               column2(column2),
               column3(column3)
         {}
 
-        //TODO: unsure how to make a constructor that initializes an "identity matrix"
+        Vector3 getColumn1()
+        {
+            return column1;
+        }
+
+        Vector3 getColumn2()
+        {
+            return column2;
+        }
+
+        Vector3 getColumn3()
+        {
+            return column3;
+        }
+
+        static Matrix3 identity()
+        {
+            return Matrix3(1, 0, 0,
+                           0, 1, 0,
+                           0, 0, 1);
+        }
 
         Matrix3 operator+(const Matrix3& other) const
         {
@@ -43,17 +63,17 @@ class Matrix3
         // Matrix multiplication
         Matrix3 operator*(const Matrix3& other) const
         {
-            return Matrix3(column1.dot(Vector3(column1.getX(), column2.getX(), column3.getX()), column2.dot(Vector3(column1.getX(), column2.getX(), column3.getX()), column3.dot(Vector3(column1.getX(), column2.getX(), column3.getX()),
-                           column1.dot(Vector3(column1.getY(), column2.getY(), column3.getY()), column2.dot(Vector3(column1.getY(), column2.getY(), column3.getY()), column3.dot(Vector3(column1.getY(), column2.getY(), column3.getY()),
-                           column1.dot(Vector3(column1.getZ(), column2.getZ(), column3.getZ()), column2.dot(Vector3(column1.getZ(), column2.getZ(), column3.getZ()), column3.dot(Vector3(column1.getZ(), column2.getZ(), column3.getZ()));
+            return Matrix3(other * column1,
+                           other * column2,
+                           other * column3);
         }
 
         // Matrix-Vector multiplication
         Vector3 operator*(const Vector3& other) const
         {
-            return Vector3((other * column1.getX()) + (other  * column2.getX()) + (other * column3.getX()),
-                           (other * column1.getY()) + (other * column2.getY()) + (other * column3.getY()),
-                           (other * column1.getZ()) + (other * column2.getZ()) + (other * column3.getZ()));
+            return (column1 * other.getX()) +
+                   (column2 * other.getY()) +
+                   (column3 * other.getZ());
         }
 
         // Scalar multiplication
@@ -66,20 +86,56 @@ class Matrix3
 
         Matrix3 transpose() const
         {
-            return Matrix3((column1.getX(), column2.getX(), column3.getX()),
-                           (column1.getY(), column2.getY(), column3.getY()),
-                           (column1.getZ(), column2.getZ(), column3.getZ()));
+            return Matrix3(Vector3(column1.getX(), column2.getX(), column3.getX()),
+                           Vector3(column1.getY(), column2.getY(), column3.getY()),
+                           Vector3(column1.getZ(), column2.getZ(), column3.getZ()));
         }
 
-        // TODO
-        Matrix3 determinant() const
+        Matrix3 cofactor() const
         {
-            return Matrix3();
+            return Matrix3((column2.getY() * column3.getZ()) - (column2.getZ() * column3.getY()), -((column2.getX() * column3.getZ()) - (column2.getZ() * column3.getX())), (column2.getX() * column3.getY()) - (column2.getY() * column3.getX()),
+                          -((column1.getY() * column3.getZ()) - (column1.getZ() * column3.getY())), (column1.getX() * column3.getZ()) - (column1.getZ() * column3.getX()), -((column1.getX() * column3.getY()) - (column1.getY() * column3.getX())),
+                           (column1.getY() * column2.getZ()) - (column1.getZ() * column2.getY()), -((column1.getX() * column2.getZ()) - (column1.getZ() * column2.getX())), (column1.getX() * column2.getY()) - (column1.getY() * column2.getX()));
         }
 
-        // TODO
+        double determinant() const
+        {
+            return(column1.getX() *
+                        ((column2.getY() * column3.getZ()) - (column3.getY() * column2.getZ())) -
+                   column2.getX() *
+                        ((column1.getY() * column3.getZ()) - (column3.getY() * column1.getZ())) +
+                   column3.getX() *
+                        ((column1.getY() * column2.getZ()) - (column2.getY() * column1.getZ())));
+        }
+
         Matrix3 inverse() const
         {
-            return Matrix3();
+            double temp_determinant = determinant();
+
+            // floating point safety
+            // TODOL Scale-Aware tolerance implementation
+            if(std::abs(temp_determinant) < 0.00000001)
+            {
+                throw std::runtime_error("0 determinant");
+            }
+
+            Matrix3 temp_cofactor = cofactor();
+
+            return Matrix3(temp_cofactor.transpose()) * (1.0 / temp_determinant);
         }
+
+        void print() const
+        {
+            std::cout << column1.getX() << ", "
+                      << column2.getX() << ", "
+                      << column3.getX() << '\n';
+
+            std::cout << column1.getY() << ", "
+                      << column2.getY() << ", "
+                      << column3.getY() << '\n';
+
+            std::cout << column1.getZ() << ", "
+                      << column2.getZ() << ", "
+                      << column3.getZ() << '\n';        }
+
 };

@@ -23,17 +23,14 @@ class Vector3
 
         double getY() const
         {
-            return x;
+            return y;
         }
-
 
         double getZ() const
         {
-            return x;
+            return z;
         }
 
-
-        // Overload '+' to add two Vector3 instances without modifying either
         Vector3 operator+(const Vector3& other) const
         {
             return Vector3(x + other.x, y + other.y, z + other.z);
@@ -79,7 +76,6 @@ class Vector3
 
             return Vector3(x/mag, y/mag, z/mag);
         }
-
 
         // Print vector components to standard output
         void print() const

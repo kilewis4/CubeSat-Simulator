@@ -1,14 +1,20 @@
 #include "../include/math/Vector3.hpp"
+#include "../include/math/Matrix3.hpp"
+
 
 int main() {
-    Vector3 position(3.0, 4.0, 0.0);
-    Vector3 velocity(4.0, 5.0, 6.0);
+    Matrix3 test(1, 2, 3,
+                 0, 1, 4,
+                 5, 6, 0);
 
-    //Vector3 result = position.normalize();
 
-    Vector3 result = position.magnitude();
+    double x = test.determinant();
 
-    result.print();
-    position.print();
-    velocity.print();
+    Matrix3 inverse = test.inverse();
+
+    inverse.print();
+
+    // result.print();
+    // position.print();
+    // velocity.print();
 }
